@@ -40,14 +40,8 @@ h1,h2,h3,h4,p{margin:0}
 /* Первый экран */
 .mast{background:#000;padding-top:3.5rem;color:#fff}
 .mast-media{position:relative;overflow:hidden}
-.frame{position:relative;aspect-ratio:1300/1080;background:#22301f url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABcQERQRDhcUEhQaGBcbIjklIh8fIkYyNSk5UkhXVVFIUE5bZoNvW2F8Yk5QcptzfIeLkpSSWG2grJ+OqoOPko3/2wBDARgaGiIeIkMlJUONXlBejY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY3/wAARCAAUABgDASIAAhEBAxEB/8QAGAABAQEBAQAAAAAAAAAAAAAAAAMEBQH/xAAkEAACAgIBAwQDAAAAAAAAAAABAgARAxIEEyFRIjFBgWGh4f/EABgBAAMBAQAAAAAAAAAAAAAAAAECAwAE/8QAGhEBAQACAwAAAAAAAAAAAAAAAQACMREiQf/aAAwDAQACEQMRAD8A1dVSprAAWABcgm6kb1fJ02FeU/sorqALPqrt9SDE4xkCjcvfxZ8zlM1Tmxqw58hOTUAEA1bewPmJ4+pZ0zbqw9tR3+/xEpmdmF1nLZOHxyzmvUdRVAgDv+zOXk5WVQjAgFSfiIiz+Uud25OKrGyqDRiIlctEC//Z) 0 0/100% 100% no-repeat}
+.frame{position:relative;aspect-ratio:1680/1080;background:#22301f url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABcQERQRDhcUEhQaGBcbIjklIh8fIkYyNSk5UkhXVVFIUE5bZoNvW2F8Yk5QcptzfIeLkpSSWG2grJ+OqoOPko3/2wBDARgaGiIeIkMlJUONXlBejY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY3/wAARCAAPABgDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAQD/8QAIRAAAgICAgEFAAAAAAAAAAAAAQIDEQASE0EUITEycYH/xAAWAQEBAQAAAAAAAAAAAAAAAAADAQT/xAAZEQACAwEAAAAAAAAAAAAAAAAAEgIRIWH/2gAMAwEAAhEDEQA/ANjJK0V8cQUjYns+neSyu3jive6FHN3PFChEjFCpJFCh1+5HLxvHIsbHaMWB0RmeFtoklrCSSbWIEOthq1ABr6GMGRZ2Ustufi1C8ZV4Gf/Z) 0 0/100% 100% no-repeat}
 .frame img{width:100%;height:100%;object-fit:cover}
-.ov{position:absolute;top:0;left:0;width:100%;height:100%}
-.ov-w{display:none}
-.plot{fill:none;stroke:#e5262b;stroke-linejoin:miter}
-.tag{fill:#e5262b}
-.tag-t{fill:#fff;font-weight:700;letter-spacing:0}
-.rv{fill:#fff;font-weight:700;letter-spacing:.12em;text-anchor:middle;paint-order:stroke;stroke:rgba(0,0,0,.55);stroke-width:5px;stroke-linejoin:round}
 .mast-media:after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(rgba(0,0,0,0),#000);pointer-events:none}
 .mast-text{position:relative;margin-top:-1.75rem;padding:0 1.25rem 3.5rem;text-align:center}
 .mast h1{font-weight:400;font-size:clamp(1.2rem,5.6vw,1.9rem);line-height:1.2;letter-spacing:.18em;padding-left:.18em;text-transform:uppercase;color:#fff;background:linear-gradient(rgba(255,255,255,.96),rgba(255,255,255,.62));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
@@ -104,8 +98,7 @@ h1,h2,h3,h4,p{margin:0}
 .lb button{position:absolute;top:.25rem;right:.5rem;background:none;border:0;color:#fff;font:300 2.75rem/1 Arial,sans-serif;padding:.5rem .75rem;cursor:pointer}
 
 @media(min-width:700px){
-  .frame{aspect-ratio:16/9;background-image:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABcQERQRDhcUEhQaGBcbIjklIh8fIkYyNSk5UkhXVVFIUE5bZoNvW2F8Yk5QcptzfIeLkpSSWG2grJ+OqoOPko3/2wBDARgaGiIeIkMlJUONXlBejY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY3/wAARCAAQABwDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABAID/8QAIxAAAgICAQMFAQAAAAAAAAAAAQIDEQASITJBwRMiUYGhsf/EABYBAQEBAAAAAAAAAAAAAAAAAAADBP/EABgRAQEBAQEAAAAAAAAAAAAAAAEAIQIi/9oADAMBAAIRAxEAPwBEbsOCivVdXbJY3KCoIfUk0K/mUhUklX6Vu2HgYeSZL2ZhGxoN8i8y+jGBDmdvXHOoug3f6wjTsrspaqNcRg/pxE7CORo2AdWAPK3mKxxAHRRrfHsvzlejZf/Z)}
-  .ov-w{display:block}.ov-m{display:none}
+  .frame{aspect-ratio:16/9;background-image:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABcQERQRDhcUEhQaGBcbIjklIh8fIkYyNSk5UkhXVVFIUE5bZoNvW2F8Yk5QcptzfIeLkpSSWG2grJ+OqoOPko3/2wBDARgaGiIeIkMlJUONXlBejY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY3/wAARCAAQABwDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAwQC/8QAIxAAAgICAQQCAwAAAAAAAAAAAQIDEQASIRMiMYFBQqHB0f/EABUBAQEAAAAAAAAAAAAAAAAAAAME/8QAGhEAAgIDAAAAAAAAAAAAAAAAAAECIREiwf/aAAwDAQACEQMRAD8AZZZFbURq9C+8+KOGzv1hahWI+p/mbADNtHLrqlksvvwOcCR1Lh5JArcA8UReS7KmIlHF9JZnPXHOoug3z6yRp2V2UtVGuIwfyconYRyNGwDqwB5W8FY4gDoo1vjsv94slYZ//9k=)}
   .stats{grid-template-columns:repeat(4,1fr)}
   .grid{grid-template-columns:repeat(4,1fr)}
   .cards .wrap{grid-template-columns:repeat(3,1fr)}
@@ -160,20 +153,8 @@ h1,h2,h3,h4,p{margin:0}
         <source media="(max-width:699px)" type="image/avif" srcset="img/hero-m.avif">
         <source media="(max-width:699px)" srcset="img/hero-m.jpg">
         <source type="image/avif" srcset="img/hero.avif">
-        <img src="img/hero.jpg" width="1600" height="900" alt="Вид с высоты: участок на берегу реки Вьюн, за рекой еловый лес" fetchpriority="high" decoding="async">
+        <img src="img/hero.jpg" width="1600" height="900" alt="Вид с высоты: участок обведен красным, рядом река Вьюн, за рекой еловый лес" fetchpriority="high" decoding="async">
       </picture>
-      <svg class="ov ov-w" viewBox="0 0 1920 1080" aria-hidden="true">
-        <polygon class="plot" stroke-width="7" points="288,297 947,297 952,598 853,604 846,752 283,750"/>
-        <rect class="tag" x="285" y="294" width="336" height="56"/>
-        <text class="tag-t" x="303" y="333" font-size="30">Участок 5,63 сотки</text>
-        <text class="rv" font-size="30" transform="translate(1175 560) rotate(80)">река Вьюн</text>
-      </svg>
-      <svg class="ov ov-m" viewBox="260 0 1300 1080" aria-hidden="true">
-        <polygon class="plot" stroke-width="12" points="288,297 947,297 952,598 853,604 846,752 283,750"/>
-        <rect class="tag" x="282" y="291" width="552" height="88"/>
-        <text class="tag-t" x="308" y="353" font-size="50">Участок 5,63 сотки</text>
-        <text class="rv" font-size="50" transform="translate(1175 560) rotate(80)">река Вьюн</text>
-      </svg>
     </div>
   </div>
   <div class="mast-text">
