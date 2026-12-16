@@ -3,17 +3,39 @@
 <head>
 <!--
   Оформление основано на шаблоне Grayscale от Start Bootstrap
-  (https://github.com/StartBootstrap/startbootstrap-grayscale), лицензия MIT, см. LICENSE-grayscale.txt.
+  (https://github.com/StartBootstrap/startbootstrap-grayscale), лицензия MIT.
   Стили переписаны вручную без Bootstrap, чтобы страница мало весила.
+
+The MIT License (MIT)
+
+Copyright (c) 2013-2023 Start Bootstrap LLC
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Дом на реке Вьюн, 38 км от КАД. 5 000 000 руб.</title>
-<meta name="description" content="Дом 88 кв. м на берегу реки Вьюн в Приозерском районе, 38 км от КАД по Сортавале. Участок 5,63 сотки выходит к воде, за рекой лес. Две бани. 5 000 000 руб.">
+<meta name="description" content="Дом 88 кв. м на берегу реки Вьюн в Приозерском районе, 38 км от КАД по Сортавале. Участок 5,63 сотки выходит к воде, за рекой лес. Две спальни и терраса. 5 000 000 руб.">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Дом на реке Вьюн, 38 км от КАД">
-<meta property="og:description" content="88 кв. м, две бани, участок выходит к воде, за рекой лес. 5 000 000 руб.">
+<meta property="og:description" content="88 кв. м, две спальни, участок выходит к воде, за рекой лес. 5 000 000 руб.">
 <meta property="og:image" content="https://rekadom.ru/img/hero.jpg">
 <meta property="og:url" content="https://rekadom.ru/">
 <link rel="canonical" href="https://rekadom.ru/">
@@ -30,8 +52,8 @@ body{margin:0;background:#000;color:#212529;font:400 1rem/1.5 Nunito,-apple-syst
 img{display:block;max-width:100%;height:auto}
 h1,h2,h3,h4,p{margin:0}
 .wrap{max-width:1140px;margin:0 auto;padding:0 1.5rem}
-.btn{display:inline-block;background:#64a19d;color:#fff;text-decoration:none;padding:1.25rem 2rem;border-radius:.375rem;font-size:.8rem;line-height:1.5;text-transform:uppercase;letter-spacing:.15rem;white-space:nowrap;box-shadow:0 .1875rem .1875rem 0 rgba(0,0,0,.1)}
-.btn:hover,.btn:focus{background:#558985}
+.btn{display:inline-block;background:#3e746f;color:#fff;font-weight:700;text-decoration:none;padding:1.25rem 2rem;border-radius:.375rem;font-size:.8rem;line-height:1.5;text-transform:uppercase;letter-spacing:.15rem;white-space:nowrap;box-shadow:0 .1875rem .1875rem 0 rgba(0,0,0,.1)}
+.btn:hover,.btn:focus{background:#305d59}
 .btn svg{width:1.1em;height:1.1em;vertical-align:-.2em;margin-right:.6em;fill:currentColor}
 
 /* Навигация */
@@ -47,19 +69,20 @@ h1,h2,h3,h4,p{margin:0}
 .frame img{width:100%;height:100%;object-fit:cover}
 .mast-media:after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(rgba(0,0,0,0),#000);pointer-events:none}
 .mast-text{position:relative;margin-top:-1.75rem;padding:0 1.25rem 3.5rem;text-align:center}
-.mast h1{font-weight:400;font-size:clamp(1.2rem,5.6vw,1.9rem);line-height:1.2;letter-spacing:.18em;padding-left:.18em;text-transform:uppercase;color:#fff;background:linear-gradient(rgba(255,255,255,.96),rgba(255,255,255,.62));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.sub{font-size:1rem;font-weight:400;color:rgba(255,255,255,.62);max-width:30rem;margin:.7rem auto 1.4rem}
+.mast h1{font-weight:400;font-size:clamp(1.2rem,5.6vw,1.9rem);line-height:1.2;letter-spacing:.18em;padding-left:.18em;text-transform:uppercase;color:#fff;background:linear-gradient(rgba(255,255,255,.96),rgba(255,255,255,.82));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sub{font-size:1rem;font-weight:400;color:rgba(255,255,255,.88);max-width:30rem;margin:.7rem auto 1.4rem;text-wrap:balance}
+.sub strong{display:block;color:#fff;font-weight:600;margin-bottom:.28rem;letter-spacing:.035em}
 .buy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1rem 1.5rem}
 .price{font-size:1.6rem;font-weight:700;white-space:nowrap;letter-spacing:.03em}
 
 /* О доме */
 .about{background:#000;color:#fff;text-align:center;padding:2.5rem 0 5rem}
 .about h2{font-size:1.6rem;font-weight:400;line-height:1.25;margin-bottom:1.25rem}
-.about p{color:rgba(255,255,255,.55);max-width:44rem;margin:0 auto}
+.about p{color:rgba(255,255,255,.76);max-width:44rem;margin:0 auto}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem 1rem;margin-top:3.5rem}
 .stats b{display:block;font-size:2.6rem;font-weight:300;line-height:1;letter-spacing:0}
 .stats i{display:block;width:3rem;height:.25rem;background:#64a19d;margin:1rem auto .9rem}
-.stats span{font-size:.75rem;text-transform:uppercase;letter-spacing:.15rem;color:rgba(255,255,255,.55)}
+.stats span{font-size:.75rem;text-transform:uppercase;letter-spacing:.15rem;color:rgba(255,255,255,.76)}
 
 /* Блоки с фото */
 .proj{background:#f8f9fa;padding:4rem 0}
@@ -68,7 +91,7 @@ h1,h2,h3,h4,p{margin:0}
 .feat img{width:100%}
 .feat-text{padding:2rem 1rem;text-align:center}
 .proj h3{font-size:1.5rem;font-weight:400;margin-bottom:.5rem}
-.feat-text p{color:rgba(0,0,0,.55)}
+.feat-text p{color:rgba(0,0,0,.72)}
 
 /* Фото */
 .grid{display:grid;grid-template-columns:1fr 1fr;background:#000}
@@ -82,7 +105,18 @@ h1,h2,h3,h4,p{margin:0}
 .cta:before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;z-index:1;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.6) 70%,#000)}
 .cta .wrap{position:relative;z-index:2}
 .cta .ic{width:2.2rem;height:2.2rem;fill:#fff;margin-bottom:1rem}
-.cta h2{font-size:1.5rem;font-weight:400;line-height:1.3;max-width:34rem;margin:0 auto 2rem}
+.cta h2{font-size:1.5rem;font-weight:400;line-height:1.3;max-width:34rem;margin:0 auto 1.4rem;text-wrap:balance}
+.visit-note{max-width:32rem;margin:0 auto 1.6rem;padding:1rem 1.25rem;background:rgba(0,0,0,.66);border-top:2px solid #80b8b4;border-radius:.375rem;line-height:1.6;letter-spacing:.025em;text-wrap:pretty}
+.contact{font-size:.9375rem;color:rgba(255,255,255,.88);margin:1.25rem auto 0;letter-spacing:.02em}
+.contact strong{font-size:1.0625rem;color:#fff;user-select:all;-webkit-user-select:all}
+@media(max-width:380px){
+  .btn{padding-inline:1.125rem;letter-spacing:.1rem}
+  .nav{padding-inline:.75rem}
+  .nav .btn{padding-inline:.7rem}
+  .brand{font-size:.9rem}
+  .cta .wrap{padding-inline:1rem}
+  .cta{padding:4rem 0}
+}
 
 /* Карточки */
 .cards{background:#000;padding:1rem 0 0}
@@ -91,8 +125,8 @@ h1,h2,h3,h4,p{margin:0}
 .card svg{width:1.6rem;height:1.6rem;fill:#64a19d;margin-bottom:.6rem}
 .card h3{font-size:.8rem;font-weight:400;text-transform:uppercase;letter-spacing:.15rem}
 .card i{display:block;width:3rem;height:.25rem;background:#64a19d;margin:1.5rem auto}
-.card p{font-size:.875rem;color:rgba(0,0,0,.55)}
-.foot{background:#000;color:rgba(255,255,255,.5);text-align:center;font-size:.875rem;padding:4rem 1.5rem}
+.card p{font-size:.875rem;color:rgba(0,0,0,.72)}
+.foot{background:#000;color:rgba(255,255,255,.70);text-align:center;font-size:.875rem;padding:4rem 1.5rem}
 
 /* Просмотр фото */
 .lb{position:fixed;top:0;left:0;right:0;bottom:0;z-index:50;background:rgba(0,0,0,.95);display:flex;align-items:center;justify-content:center}
@@ -103,7 +137,7 @@ h1,h2,h3,h4,p{margin:0}
 @media(min-width:700px){
   .frame{aspect-ratio:16/9;background-image:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABcQERQRDhcUEhQaGBcbIjklIh8fIkYyNSk5UkhXVVFIUE5bZoNvW2F8Yk5QcptzfIeLkpSSWG2grJ+OqoOPko3/2wBDARgaGiIeIkMlJUONXlBejY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY3/wAARCAAQABwDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAwQC/8QAIxAAAgICAQQCAwAAAAAAAAAAAQIDEQASIRMiMYFBQqHB0f/EABUBAQEAAAAAAAAAAAAAAAAAAAME/8QAGhEAAgIDAAAAAAAAAAAAAAAAAAECIREiwf/aAAwDAQACEQMRAD8AZZZFbURq9C+8+KOGzv1hahWI+p/mbADNtHLrqlksvvwOcCR1Lh5JArcA8UReS7KmIlHF9JZnPXHOoug3z6yRp2V2UtVGuIwfyconYRyNGwDqwB5W8FY4gDoo1vjsv94slYZ//9k=)}
   .stats{grid-template-columns:repeat(4,1fr)}
-  .grid{grid-template-columns:repeat(4,1fr)}
+  .grid{grid-template-columns:repeat(3,1fr)}
   .cards .wrap{grid-template-columns:repeat(3,1fr)}
   .about h2{font-size:2rem}
   .cta h2{font-size:2rem}
@@ -146,7 +180,7 @@ h1,h2,h3,h4,p{margin:0}
     <a href="#place">Место</a>
     <a href="#photo">Фото</a>
   </div>
-  <a class="btn tg" href="#write">Написать</a>
+  <a class="btn tg" href="https://t.me/gmindnt?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9A%D0%BE%D0%B3%D0%B4%D0%B0%20%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE%20%D0%BF%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D1%82%D1%8C%20%D0%B4%D0%BE%D0%BC%20%D0%BD%D0%B0%20%D1%80%D0%B5%D0%BA%D0%B5%20%D0%92%D1%8C%D1%8E%D0%BD%3F" target="_blank" rel="noopener noreferrer">Написать</a>
 </nav>
 
 <header class="mast">
@@ -162,10 +196,10 @@ h1,h2,h3,h4,p{margin:0}
   </div>
   <div class="mast-text">
     <h1>Дом на реке Вьюн</h1>
-    <p class="sub">Приозерский район, 38 км от КАД. Участок выходит к воде, за рекой только лес.</p>
+    <p class="sub"><strong>88&nbsp;м² · 5,63&nbsp;сотки · 38&nbsp;км от КАД</strong>Приозерский район. С участка можно спуститься к воде. За рекой только лес.</p>
     <div class="buy">
       <span class="price">5&nbsp;000&nbsp;000&nbsp;₽</span>
-      <a class="btn tg" href="#write"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.2 2.3 10.6l5.9 2.1 2.2 6.9 3.2-3.9 5.1 3.7z"/></svg>Написать в Телеграм</a>
+      <a class="btn tg" href="https://t.me/gmindnt?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9A%D0%BE%D0%B3%D0%B4%D0%B0%20%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE%20%D0%BF%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D1%82%D1%8C%20%D0%B4%D0%BE%D0%BC%20%D0%BD%D0%B0%20%D1%80%D0%B5%D0%BA%D0%B5%20%D0%92%D1%8C%D1%8E%D0%BD%3F" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.2 2.3 10.6l5.9 2.1 2.2 6.9 3.2-3.9 5.1 3.7z"/></svg>Написать в Телеграм</a>
     </div>
   </div>
 </header>
@@ -173,11 +207,11 @@ h1,h2,h3,h4,p{margin:0}
 <section class="about" id="about">
   <div class="wrap">
     <h2>Тихое место без соседей напротив</h2>
-    <p>Дом утепленный, жить можно круглый год. Камин с водяным контуром греет батареи, вода в доме, новый септик, 15 кВт. Мебель остается.</p>
+    <p>Двухэтажный каркасный дом 2010 года. Он утеплён, жить можно круглый год. Вода из колодца заведена в дом. Новый септик, электричество 15&nbsp;кВт. Мебель остаётся.</p>
     <div class="stats">
       <div><b>88</b><i></i><span>кв. м дом</span></div>
       <div><b>5,63</b><i></i><span>сотки у воды</span></div>
-      <div><b>2</b><i></i><span>бани</span></div>
+      <div><b>2</b><i></i><span>спальни</span></div>
       <div><b>38</b><i></i><span>км от КАД</span></div>
     </div>
   </div>
@@ -206,19 +240,17 @@ h1,h2,h3,h4,p{margin:0}
       </picture>
       <div class="feat-text">
         <h3>Тепло зимой</h3>
-        <p>Камин и батареи по всему дому. На втором этаже две спальни и терраса.</p>
+        <p>Камин с водяным контуром греет батареи на обоих этажах.</p>
       </div>
     </div>
     <div class="feat">
       <picture>
-        <source media="(max-width:699px)" type="image/avif" srcset="img/banya-m.avif">
-        <source media="(max-width:699px)" srcset="img/banya-m.jpg">
-        <source type="image/avif" srcset="img/banya.avif">
-        <img src="img/banya.jpg" width="1080" height="720" loading="lazy" decoding="async" alt="Резная баня и дом">
+        <source type="image/avif" srcset="img/g4-full.avif">
+        <img src="img/g4-full.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="Вид через дверь на террасу и зелень за перилами">
       </picture>
       <div class="feat-text">
-        <h3>Две бани</h3>
-        <p>Обе оформлены. Одна резная, в карельском стиле, стоит у самой воды.</p>
+        <h3>Терраса с видом на лес</h3>
+        <p>На втором этаже две спальни и выход на террасу. За рекой видны ели.</p>
       </div>
     </div>
   </div>
@@ -228,10 +260,8 @@ h1,h2,h3,h4,p{margin:0}
   <a href="img/g1-full.jpg" data-n="g1"><picture><source type="image/avif" srcset="img/g1.avif"><img src="img/g1.jpg" width="400" height="400" loading="lazy" decoding="async" alt="Река и лес летом"></picture></a>
   <a href="img/g2-full.jpg" data-n="g2"><picture><source type="image/avif" srcset="img/g2.avif"><img src="img/g2.jpg" width="400" height="400" loading="lazy" decoding="async" alt="Туман над рекой"></picture></a>
   <a href="img/g3-full.jpg" data-n="g3"><picture><source type="image/avif" srcset="img/g3.avif"><img src="img/g3.jpg" width="400" height="400" loading="lazy" decoding="async" alt="Люпины у леса"></picture></a>
-  <a href="img/g4-full.jpg" data-n="g4"><picture><source type="image/avif" srcset="img/g4.avif"><img src="img/g4.jpg" width="400" height="400" loading="lazy" decoding="async" alt="Вид с террасы"></picture></a>
   <a href="img/g5-full.jpg" data-n="g5"><picture><source type="image/avif" srcset="img/g5.avif"><img src="img/g5.jpg" width="400" height="400" loading="lazy" decoding="async" alt="Лес за рекой с высоты"></picture></a>
   <a href="img/g6-full.jpg" data-n="g6"><picture><source type="image/avif" srcset="img/g6.avif"><img src="img/g6.jpg" width="400" height="400" loading="lazy" decoding="async" alt="Река зимой на закате"></picture></a>
-  <a href="img/g7-full.jpg" data-n="g7"><picture><source type="image/avif" srcset="img/g7.avif"><img src="img/g7.jpg" width="400" height="400" loading="lazy" decoding="async" alt="Баня зимой"></picture></a>
   <a href="img/g8-full.jpg" data-n="g8"><picture><source type="image/avif" srcset="img/g8.avif"><img src="img/g8.jpg" width="400" height="400" loading="lazy" decoding="async" alt="Северное сияние над домом"></picture></a>
 </section>
 
@@ -244,8 +274,10 @@ h1,h2,h3,h4,p{margin:0}
   </picture>
   <div class="wrap">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.2 2.3 10.6l5.9 2.1 2.2 6.9 3.2-3.9 5.1 3.7z"/></svg>
-    <h2>Напишите, пришлю еще фото и договоримся о просмотре</h2>
-    <a class="btn tg" href="#write">Написать в Телеграм</a>
+    <h2>Напишите, пришлю ещё фото и договоримся о просмотре</h2>
+    <p class="visit-note">От парковки 100&nbsp;м пешком по тропинке. В доме нужно обновить стены и потолки, заменить кухонный гарнитур.</p>
+    <a class="btn tg" href="https://t.me/gmindnt?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9A%D0%BE%D0%B3%D0%B4%D0%B0%20%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE%20%D0%BF%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D1%82%D1%8C%20%D0%B4%D0%BE%D0%BC%20%D0%BD%D0%B0%20%D1%80%D0%B5%D0%BA%D0%B5%20%D0%92%D1%8C%D1%8E%D0%BD%3F" target="_blank" rel="noopener noreferrer">Написать в Телеграм</a>
+    <p class="contact">Мой Телеграм <strong>@gmindnt</strong></p>
   </div>
 </section>
 
@@ -258,13 +290,13 @@ h1,h2,h3,h4,p{margin:0}
     </div>
     <div class="card">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg>
-      <h3>Что учесть</h3><i></i>
-      <p>От парковки сто метров пешком по тропинке. Внутри нужна отделка.</p>
+      <h3>На первом этаже</h3><i></i>
+      <p>Кухня-гостиная с камином, санузел с душевой кабиной и котельная.</p>
     </div>
     <div class="card">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6zm7 1.5V8h4.5zM8 12v2h8v-2zm0 4v2h8v-2z"/></svg>
       <h3>Документы</h3><i></i>
-      <p>Один собственник, ипотека возможна. Обе бани оформлены.</p>
+      <p>Садовый дом. Один собственник, ипотека возможна. Сделку планирую на февраль 2027&nbsp;года.</p>
     </div>
   </div>
 </section>
@@ -278,17 +310,17 @@ h1,h2,h3,h4,p{margin:0}
 
 <script>
 (function () {
-  /* === Настройки: вписать ник в Телеграме (без @) === */
-  var TG_USER = 'gmindnt';
-  var TG_TEXT = 'Здравствуйте! Пишу по поводу дома на реке Вьюн. Хочу узнать подробнее.';
-  /* ========================================================================== */
-
-  var tg = 'https://t.me/' + TG_USER + '?text=' + encodeURIComponent(TG_TEXT);
-  [].forEach.call(document.querySelectorAll('a.tg'), function (a) {
-    a.href = tg;
-    a.target = '_blank';
-    a.rel = 'noopener';
-  });
+  // Основной текст уже есть в ссылках. Только для этой кампании меняем его на вопрос с источником.
+  if (window.URLSearchParams) {
+    var params = new URLSearchParams(window.location.search);
+    if (params.get('utm_source') === 'yandex' && params.get('utm_medium') === 'cpc' &&
+        params.get('utm_campaign') === 'vyun_search') {
+      var text = 'Здравствуйте! Нашёл дом на Вьюне в Яндексе. Когда можно посмотреть?';
+      [].forEach.call(document.querySelectorAll('a.tg'), function (a) {
+        a.href = 'https://t.me/gmindnt?text=' + encodeURIComponent(text);
+      });
+    }
+  }
 
   var nav = document.getElementById('nav');
   function shrink() { nav.classList.toggle('shrink', (window.pageYOffset || 0) > 80); }
