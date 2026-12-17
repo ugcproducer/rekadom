@@ -31,7 +31,7 @@ THE SOFTWARE.
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Дом на реке Вьюн, 38 км от КАД. 5 000 000 руб.</title>
-<meta name="description" content="Дом 88 кв. м на берегу реки Вьюн в Приозерском районе, 38 км от КАД по Сортавале. Участок 5,63 сотки выходит к воде, за рекой лес. Две спальни и терраса. 5 000 000 руб.">
+<meta name="description" content="Дом 88 кв. м на берегу реки Вьюн в Приозерском районе, 38 км от КАД. Участок 5,63 сотки выходит к воде, за рекой еловый лес. Две спальни и терраса. 5 000 000 руб.">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Дом на реке Вьюн, 38 км от КАД">
@@ -86,11 +86,21 @@ h1,h2,h3,h4,p{margin:0}
 .mast-media:after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(rgba(0,0,0,0),#000);pointer-events:none}
 .mast-text{position:relative;margin-top:-1.75rem;padding:0 1.25rem 3.5rem;text-align:center}
 .mast h1{font-weight:400;font-size:clamp(1.2rem,5.6vw,1.9rem);line-height:1.2;letter-spacing:.18em;padding-left:.18em;text-transform:uppercase;color:#fff;background:linear-gradient(rgba(255,255,255,.96),rgba(255,255,255,.82));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.sub{font-size:1rem;font-weight:400;color:rgba(255,255,255,.88);max-width:30rem;margin:.7rem auto 1.4rem;text-wrap:balance}
-.sub strong{display:block;color:#fff;font-weight:600;margin-bottom:.28rem;letter-spacing:.035em}
-.buy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1rem 1.5rem}
+.sub{font-size:1rem;font-weight:400;color:rgba(255,255,255,.92);max-width:30rem;margin:.65rem auto .4rem;text-wrap:balance;letter-spacing:.02em}
+.map-jump{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:2.4rem;color:#a8d6cf;font-size:.94rem;letter-spacing:.02em;text-underline-offset:.22rem}
+.map-jump svg{width:1rem;height:1rem;flex:none}
+.map-jump:hover,.map-jump:focus-visible{color:#fff}
+.buy{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;margin-top:.5rem}
+.summary{display:grid;gap:.16rem;letter-spacing:.02em}
+.summary .specs{display:flex;justify-content:center;align-items:center;gap:.12rem .45rem;flex-wrap:wrap;color:#e0eae7;font-size:.94rem;line-height:1.45}
+.specs span+span:before{content:"·";color:#a1beb9;margin-right:.45rem}
 .buy .contact-pair{margin-inline:0}
 .price{font-size:1.6rem;font-weight:700;white-space:nowrap;letter-spacing:.03em}
+@media(max-width:399px){
+  .mast-text{padding-inline:.7rem}
+  .summary .specs{gap:.12rem .3rem;font-size:clamp(.76rem,3.65vw,.87rem)}
+  .specs span+span:before{margin-right:.3rem}
+}
 
 /* О доме */
 .about{background:#000;color:#fff;text-align:center;padding:2.5rem 0 5rem}
@@ -126,7 +136,7 @@ h1,h2,h3,h4,p{margin:0}
 .visit-note{max-width:32rem;margin:0 auto 1.6rem;padding:1rem 1.25rem;background:rgba(0,0,0,.66);border-top:2px solid #80b8b4;border-radius:.375rem;line-height:1.6;letter-spacing:.025em;text-wrap:pretty}
 .contact{font-size:.9375rem;color:#fff;margin:1.25rem auto 0;letter-spacing:.02em;max-width:29rem;text-wrap:balance;text-shadow:0 1px 4px #000}
 .contact a{color:#fff;font-weight:700;text-underline-offset:.18em}
-@media(max-width:380px){
+@media(max-width:399px){
   .btn{padding-inline:1.125rem;letter-spacing:.1rem}
   .nav{padding-inline:.75rem}
   .nav .tg{padding-inline:.6rem}
@@ -167,20 +177,24 @@ h1,h2,h3,h4,p{margin:0}
   .nav{background:transparent;box-shadow:none;padding:0 3rem;transition:background-color .3s ease-in-out}
   .brand{color:rgba(255,255,255,.8)}
   .nav-links{display:flex;margin-left:auto;margin-right:1.5rem}
-  .nav-links a{padding:2rem 1.5rem;color:rgba(255,255,255,.8);text-decoration:none}
+  .nav-links a{padding:2rem clamp(.62rem,1.4vw,1.5rem);color:rgba(255,255,255,.88);text-decoration:none;white-space:nowrap}
   .nav-links a:hover{color:#fff}
   .nav.shrink{background:#fff;box-shadow:0 .125rem .25rem rgba(0,0,0,.08)}
   .nav.shrink .brand{color:#000}
-  .nav.shrink .nav-links a{color:#000;padding:1.5rem 1.5rem 1.25rem;border-bottom:.25rem solid transparent}
+  .nav.shrink .nav-links a{color:#000;padding-block:1.5rem 1.25rem;border-bottom:.25rem solid transparent}
   .nav.shrink .nav-links a:hover{color:#64a19d;border-bottom-color:#64a19d}
   .mast{position:relative;height:100vh;min-height:36rem;padding:0}
   .mast-media{position:absolute;top:0;left:0;right:0;height:calc(100% - 9rem)}
   .mast-media:before{content:"";position:absolute;z-index:1;top:0;left:0;right:0;height:9rem;background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,0));pointer-events:none}
-  .mast-media:after{height:42%}
+  .mast-media:after{height:52%}
   .frame{position:absolute;left:20%;top:40%;width:max(100%,calc((max(100vh,36rem) - 9rem)*16/9));transform:translate(-20%,-40%)}
   .mast-text{position:absolute;left:0;right:0;bottom:0;margin:0;padding:0 2rem 2.75rem}
   .mast h1{font-size:3.25rem;letter-spacing:.5rem;padding-left:.5rem}
-  .sub{font-size:1.2rem;max-width:none;margin:.5rem auto 1.5rem}
+  .sub{font-size:1.2rem;max-width:none;margin:.55rem auto 0}
+  .buy{flex-direction:row;gap:2rem;margin-top:.75rem}
+  .summary{text-align:left}
+  .summary .specs{justify-content:flex-start}
+  .price{font-size:1.8rem;line-height:1.25}
   .about{padding:5rem 0 8rem}
   .proj{padding:8rem 0}
   .feat{display:grid;grid-template-columns:2fr 1fr;align-items:center;margin-bottom:5rem}
@@ -206,6 +220,32 @@ h1,h2,h3,h4,p{margin:0}
 @media(min-width:992px) and (min-height:730px){
   .mast:has(+ .stats-choice:not([hidden])){height:calc(100vh - 6.5rem)}
 }
+.location{background:#f6f8f6;letter-spacing:.01em;padding:clamp(3rem,6vw,6rem) 0}
+.location .wrap{display:grid;gap:1.25rem;grid-template-areas:"head" "map" "copy";max-width:42rem}
+.location-head{grid-area:head}
+.location-head small{display:block;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#366562;margin-bottom:.75rem;text-wrap:balance}
+.location h2{font-size:clamp(1.75rem,3.1vw,2.35rem);line-height:1.19;font-weight:600;letter-spacing:-.02em;text-wrap:balance;margin-bottom:.75rem}
+.location p{line-height:1.55;color:#394645;text-wrap:pretty}
+.location figure{grid-area:map;margin:0;align-self:center}
+.location figure img{width:100%;height:auto;border-radius:.6rem}
+.location figcaption{font-size:.72rem;text-align:center;color:#52605f;line-height:1.45;letter-spacing:0;margin-top:.6rem}
+.location figcaption a,.card a{color:inherit;text-underline-offset:.15em}
+.location-copy{grid-area:copy}
+.location dl{margin:0 0 1.65rem}
+.location dt{margin-bottom:.2rem;color:#213b39;font-weight:700;font-size:1.06rem}
+.location dd{margin:0;color:#414f4e;line-height:1.55;text-wrap:pretty}
+.location dd+dt{margin-top:1.05rem}
+.location .btn{display:inline-flex;gap:.7rem;align-items:center;justify-content:center;letter-spacing:.065em;padding:1rem 1.25rem;white-space:normal;text-align:center}
+.location .btn svg{width:1.2em;height:1.2em;margin:0;flex:none}
+@media(max-width:559px){
+  .location .wrap{padding-inline:1.1rem}
+  .location .btn{width:100%}
+}
+@media(min-width:930px){
+  .location .wrap{max-width:1140px;grid-template-areas:"map head" "map copy";grid-template-columns:1.15fr 1fr;column-gap:clamp(2rem,5vw,5rem)}
+  .location-head{align-self:end}
+  .location-copy{align-self:start}
+}
 </style>
 </head>
 <body id="top">
@@ -216,6 +256,7 @@ h1,h2,h3,h4,p{margin:0}
     <a href="#about">О доме</a>
     <a href="#place">Место</a>
     <a href="#photo">Фото</a>
+    <a href="#map">Карта</a>
   </div>
   <div class="nav-actions">
       <a class="btn phone" data-contact="phone" href="tel:+79992227795" aria-label="Позвонить по телефону +7 999 222-77-95"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2a1 1 0 0 1 .95.68l1.44 4.33a1.5 1.5 0 0 1-.36 1.53l-1.97 1.97a15.6 15.6 0 0 0 6.43 6.43l1.97-1.97a1.5 1.5 0 0 1 1.53-.36l4.33 1.44A1 1 0 0 1 22 17v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2z"/></svg><span>+7 999 222-77-95</span></a>
@@ -236,9 +277,13 @@ h1,h2,h3,h4,p{margin:0}
   </div>
   <div class="mast-text">
     <h1>Дом на реке Вьюн</h1>
-    <p class="sub"><strong>88&nbsp;м² · 5,63&nbsp;сотки · 38&nbsp;км от КАД</strong>Приозерский район. С участка можно спуститься к воде. За рекой только лес.</p>
+    <p class="sub">Из окна — еловый лес. С участка — спуск прямо к&nbsp;реке. Всего 38&nbsp;км от&nbsp;КАД.</p>
+    <a href="#map" class="map-jump"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Приозерский район на карте</a>
     <div class="buy">
-      <span class="price">5&nbsp;000&nbsp;000&nbsp;₽</span>
+      <div class="summary">
+        <span class="price">5&nbsp;000&nbsp;000&nbsp;₽</span>
+        <div class="specs"><span>88&nbsp;м²</span><span>5,63&nbsp;сотки</span><span>2&nbsp;спальни</span><span>15&nbsp;кВт</span></div>
+      </div>
       <div class="contact-pair">
         <a class="btn tg" data-contact="telegram" href="https://t.me/gmindnt?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9A%D0%BE%D0%B3%D0%B4%D0%B0%20%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE%20%D0%BF%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D1%82%D1%8C%20%D0%B4%D0%BE%D0%BC%20%D0%BD%D0%B0%20%D1%80%D0%B5%D0%BA%D0%B5%20%D0%92%D1%8C%D1%8E%D0%BD%3F" target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram @gmindnt">
           <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.2 2.3 10.6l5.9 2.1 2.2 6.9 3.2-3.9 5.1 3.7z"/></svg>Написать в Telegram</span>
@@ -322,6 +367,31 @@ h1,h2,h3,h4,p{margin:0}
   <a href="img/g8-full.jpg" data-n="g8"><picture><source type="image/avif" srcset="img/g8.avif"><img src="img/g8.jpg" width="400" height="400" loading="lazy" decoding="async" alt="Северное сияние над домом"></picture></a>
 </section>
 
+<section class="location" id="map" aria-labelledby="map-title">
+  <div class="wrap">
+    <div class="location-head">
+      <small>Ленинградская область · Приозерский район</small>
+      <h2 id="map-title">Как добраться до дома</h2>
+      <p>Массив Пески, СНТ «Застава Коробицына». На карте отмечен стенд с&nbsp;планом садоводства. Точку встречи пришлю, когда договоримся о&nbsp;просмотре.</p>
+    </div>
+    <figure>
+      <img src="img/route-vyun.svg" width="912" height="852" loading="lazy" alt="Схема от северной части КАД по трассе А-121 «Сортавала» и дороге 41К-012 через Куйвози к СНТ «Застава Коробицына» на реке Вьюн. Магазин отмечен в Васкелово.">
+      <figcaption><a href="https://openfreemap.org/" rel="noopener noreferrer" target="_blank">OpenFreeMap</a> · <a href="https://openmaptiles.org/" rel="noopener noreferrer" target="_blank">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer" target="_blank">© OpenStreetMap</a> · <a href="https://project-osrm.org/" rel="noopener noreferrer" target="_blank">OSRM</a></figcaption>
+    </figure>
+    <div class="location-copy">
+      <dl>
+        <dt>На машине</dt>
+        <dd>От КАД у «МЕГА Парнас» можно доехать по «Сортавале» и дороге 41К-012 через Куйвози. До садоводства асфальт, зимой дороги чистят.</dd>
+        <dt>От парковки до дома</dt>
+        <dd>Машину оставляют на парковке. Дальше около 100&nbsp;м пешком по тропинке.</dd>
+        <dt>За продуктами</dt>
+        <dd>В Васкелово есть «Пятёрочка» на&nbsp;Ленинградском шоссе, 24. Рядом железнодорожная станция.</dd>
+      </dl>
+      <a class="btn" target="_blank" rel="noopener noreferrer" href="https://yandex.ru/maps/?ll=30.4628%2C60.43077&amp;z=13&amp;pt=30.4628%2C60.43077%2Cpm2gnm">Открыть в Яндекс Картах<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</section>
+
 <section class="cta" id="write">
   <picture class="cta-bg">
     <source media="(max-width:699px)" type="image/avif" srcset="img/cta-m.avif">
@@ -352,7 +422,7 @@ h1,h2,h3,h4,p{margin:0}
     <div class="card">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
       <h3>Как добраться</h3><i></i>
-      <p>38 км от КАД по Сортавале. До садоводства асфальт, зимой дороги чистят.</p>
+      <p>38&nbsp;км от КАД. Массив Пески, СНТ «Застава Коробицына». <a href="#map">Посмотреть маршрут</a></p>
     </div>
     <div class="card">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg>
