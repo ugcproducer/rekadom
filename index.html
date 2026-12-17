@@ -55,12 +55,28 @@ h1,h2,h3,h4,p{margin:0}
 .btn{display:inline-block;background:#3e746f;color:#fff;font-weight:700;text-decoration:none;padding:1.25rem 2rem;border-radius:.375rem;font-size:.8rem;line-height:1.5;text-transform:uppercase;letter-spacing:.15rem;white-space:nowrap;box-shadow:0 .1875rem .1875rem 0 rgba(0,0,0,.1)}
 .btn:hover,.btn:focus{background:#305d59}
 .btn svg{width:1.1em;height:1.1em;vertical-align:-.2em;margin-right:.6em;fill:currentColor}
+.btn:focus-visible,.contact a:focus-visible{outline:3px solid #80b8b4;outline-offset:3px}
+.btn.phone{background:#fff;color:#244f4c}
+.btn.phone:hover,.btn.phone:focus{background:#dfeeea}
+.contact-pair{display:grid;grid-template-columns:minmax(0,1fr);gap:.65rem;width:min(100%,16rem);margin-inline:auto}
+.contact-pair .btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.125rem;padding:.75rem .5rem;letter-spacing:.075rem}
+.contact-pair .detail{font-size:1rem;letter-spacing:.025rem;text-transform:none;font-weight:600}
+@media(min-width:560px){
+  .contact-pair{width:min(100%,32rem);grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+}
 
 /* Навигация */
 .nav{position:fixed;top:0;left:0;right:0;z-index:20;min-height:3.5rem;display:flex;align-items:center;justify-content:space-between;padding:0 1.25rem;background:#fff;box-shadow:0 .125rem .25rem rgba(0,0,0,.08)}
 .brand{font-weight:700;color:#000;text-decoration:none}
 .nav-links{display:none}
-.nav .btn{padding:.6rem 1rem;font-size:.7rem;letter-spacing:.1rem}
+.nav-actions{display:flex;gap:.45rem;align-items:center}
+.nav .btn{display:inline-flex;align-items:center;justify-content:center;padding:.6rem .85rem;min-height:44px;min-width:44px;font-size:.7rem;letter-spacing:.08rem}
+.nav .phone{border:1px solid #8aa9a5;font-size:.94rem;letter-spacing:.02rem}
+@media(max-width:559px){
+  .nav .phone{padding:0}
+  .nav .phone svg{margin:0;width:1.2rem;height:1.2rem}
+  .nav .phone span{display:none}
+}
 
 /* Первый экран */
 .mast{background:#000;padding-top:3.5rem;color:#fff}
@@ -73,6 +89,7 @@ h1,h2,h3,h4,p{margin:0}
 .sub{font-size:1rem;font-weight:400;color:rgba(255,255,255,.88);max-width:30rem;margin:.7rem auto 1.4rem;text-wrap:balance}
 .sub strong{display:block;color:#fff;font-weight:600;margin-bottom:.28rem;letter-spacing:.035em}
 .buy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1rem 1.5rem}
+.buy .contact-pair{margin-inline:0}
 .price{font-size:1.6rem;font-weight:700;white-space:nowrap;letter-spacing:.03em}
 
 /* О доме */
@@ -107,15 +124,19 @@ h1,h2,h3,h4,p{margin:0}
 .cta .ic{width:2.2rem;height:2.2rem;fill:#fff;margin-bottom:1rem}
 .cta h2{font-size:1.5rem;font-weight:400;line-height:1.3;max-width:34rem;margin:0 auto 1.4rem;text-wrap:balance}
 .visit-note{max-width:32rem;margin:0 auto 1.6rem;padding:1rem 1.25rem;background:rgba(0,0,0,.66);border-top:2px solid #80b8b4;border-radius:.375rem;line-height:1.6;letter-spacing:.025em;text-wrap:pretty}
-.contact{font-size:.9375rem;color:rgba(255,255,255,.88);margin:1.25rem auto 0;letter-spacing:.02em}
-.contact strong{font-size:1.0625rem;color:#fff;user-select:all;-webkit-user-select:all}
+.contact{font-size:.9375rem;color:#fff;margin:1.25rem auto 0;letter-spacing:.02em;max-width:29rem;text-wrap:balance;text-shadow:0 1px 4px #000}
+.contact a{color:#fff;font-weight:700;text-underline-offset:.18em}
 @media(max-width:380px){
   .btn{padding-inline:1.125rem;letter-spacing:.1rem}
   .nav{padding-inline:.75rem}
-  .nav .btn{padding-inline:.7rem}
+  .nav .tg{padding-inline:.6rem}
   .brand{font-size:.9rem}
   .cta .wrap{padding-inline:1rem}
   .cta{padding:4rem 0}
+}
+@media(max-width:349px){
+  .nav .tg span{display:none}
+  .nav .tg svg{margin:0;width:1.2rem;height:1.2rem}
 }
 
 /* Карточки */
@@ -169,6 +190,22 @@ h1,h2,h3,h4,p{margin:0}
   .cta{padding:10rem 0}
   .cards{padding-top:2rem}
 }
+.stats-choice{background:#111b1b;color:#e2eeec;font-size:.875rem;line-height:1.45;letter-spacing:.01em}
+.stats-choice:not([hidden]){display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.7rem 1.75rem;padding:1rem 1.25rem}
+.stats-choice p{max-width:36rem;text-wrap:pretty}
+.stats-choice a,.stats-toggle{color:inherit;text-decoration:underline;text-underline-offset:.2em}
+.stats-choice div{display:flex;gap:.7rem}
+.stats-choice button,.stats-toggle{font:inherit;cursor:pointer;background:none;color:inherit;min-height:44px;padding:.5rem .9rem;border:1px solid #779390;border-radius:.375rem}
+.stats-choice button:hover,.stats-choice button:focus-visible{background:#294341}
+.stats-toggle{border:0;margin-top:.6rem}
+.stats-choice button:focus-visible,.stats-toggle:focus-visible{outline:2px solid #80b8b4;outline-offset:3px}
+@media(max-width:559px){
+  .stats-choice{text-align:center}
+  .mast:has(+ .stats-choice:not([hidden])) .mast-text{padding-bottom:1.5rem}
+}
+@media(min-width:992px) and (min-height:730px){
+  .mast:has(+ .stats-choice:not([hidden])){height:calc(100vh - 6.5rem)}
+}
 </style>
 </head>
 <body id="top">
@@ -180,7 +217,10 @@ h1,h2,h3,h4,p{margin:0}
     <a href="#place">Место</a>
     <a href="#photo">Фото</a>
   </div>
-  <a class="btn tg" href="https://t.me/gmindnt?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9A%D0%BE%D0%B3%D0%B4%D0%B0%20%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE%20%D0%BF%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D1%82%D1%8C%20%D0%B4%D0%BE%D0%BC%20%D0%BD%D0%B0%20%D1%80%D0%B5%D0%BA%D0%B5%20%D0%92%D1%8C%D1%8E%D0%BD%3F" target="_blank" rel="noopener noreferrer">Написать</a>
+  <div class="nav-actions">
+      <a class="btn phone" data-contact="phone" href="tel:+79992227795" aria-label="Позвонить по телефону +7 999 222-77-95"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2a1 1 0 0 1 .95.68l1.44 4.33a1.5 1.5 0 0 1-.36 1.53l-1.97 1.97a15.6 15.6 0 0 0 6.43 6.43l1.97-1.97a1.5 1.5 0 0 1 1.53-.36l4.33 1.44A1 1 0 0 1 22 17v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2z"/></svg><span>+7 999 222-77-95</span></a>
+      <a class="btn tg" data-contact="telegram" href="https://t.me/gmindnt?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9A%D0%BE%D0%B3%D0%B4%D0%B0%20%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE%20%D0%BF%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D1%82%D1%8C%20%D0%B4%D0%BE%D0%BC%20%D0%BD%D0%B0%20%D1%80%D0%B5%D0%BA%D0%B5%20%D0%92%D1%8C%D1%8E%D0%BD%3F" target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram @gmindnt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.2 2.3 10.6l5.9 2.1 2.2 6.9 3.2-3.9 5.1 3.7z"/></svg><span>Написать</span></a>
+    </div>
 </nav>
 
 <header class="mast">
@@ -199,10 +239,27 @@ h1,h2,h3,h4,p{margin:0}
     <p class="sub"><strong>88&nbsp;м² · 5,63&nbsp;сотки · 38&nbsp;км от КАД</strong>Приозерский район. С участка можно спуститься к воде. За рекой только лес.</p>
     <div class="buy">
       <span class="price">5&nbsp;000&nbsp;000&nbsp;₽</span>
-      <a class="btn tg" href="https://t.me/gmindnt?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9A%D0%BE%D0%B3%D0%B4%D0%B0%20%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE%20%D0%BF%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D1%82%D1%8C%20%D0%B4%D0%BE%D0%BC%20%D0%BD%D0%B0%20%D1%80%D0%B5%D0%BA%D0%B5%20%D0%92%D1%8C%D1%8E%D0%BD%3F" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.2 2.3 10.6l5.9 2.1 2.2 6.9 3.2-3.9 5.1 3.7z"/></svg>Написать в Телеграм</a>
+      <div class="contact-pair">
+        <a class="btn tg" data-contact="telegram" href="https://t.me/gmindnt?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9A%D0%BE%D0%B3%D0%B4%D0%B0%20%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE%20%D0%BF%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D1%82%D1%8C%20%D0%B4%D0%BE%D0%BC%20%D0%BD%D0%B0%20%D1%80%D0%B5%D0%BA%D0%B5%20%D0%92%D1%8C%D1%8E%D0%BD%3F" target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram @gmindnt">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.2 2.3 10.6l5.9 2.1 2.2 6.9 3.2-3.9 5.1 3.7z"/></svg>Написать в Telegram</span>
+          <span class="detail">@gmindnt</span>
+        </a>
+        <a class="btn phone" data-contact="phone" href="tel:+79992227795" aria-label="Позвонить по телефону +7 999 222-77-95">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2a1 1 0 0 1 .95.68l1.44 4.33a1.5 1.5 0 0 1-.36 1.53l-1.97 1.97a15.6 15.6 0 0 0 6.43 6.43l1.97-1.97a1.5 1.5 0 0 1 1.53-.36l4.33 1.44A1 1 0 0 1 22 17v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2z"/></svg>Позвонить</span>
+          <span class="detail">+7 999 222-77-95</span>
+        </a>
+      </div>
     </div>
   </div>
 </header>
+
+<aside class="stats-choice" id="stats" aria-label="Настройки статистики" hidden>
+  <p>Разрешите Яндекс Метрике использовать cookie для подсчёта визитов и нажатий на телефон и Telegram? <a href="https://yandex.ru/legal/confidential/" target="_blank" rel="noopener noreferrer">Как Яндекс обрабатывает данные</a></p>
+  <div>
+    <button type="button" id="stats-yes">Разрешить</button>
+    <button type="button" id="stats-no">Отказаться</button>
+  </div>
+</aside>
 
 <section class="about" id="about">
   <div class="wrap">
@@ -274,10 +331,19 @@ h1,h2,h3,h4,p{margin:0}
   </picture>
   <div class="wrap">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.2 2.3 10.6l5.9 2.1 2.2 6.9 3.2-3.9 5.1 3.7z"/></svg>
-    <h2>Напишите, пришлю ещё фото и договоримся о просмотре</h2>
+    <h2>Позвоните или напишите, чтобы договориться о просмотре</h2>
     <p class="visit-note">От парковки 100&nbsp;м пешком по тропинке. В доме нужно обновить стены и потолки, заменить кухонный гарнитур.</p>
-    <a class="btn tg" href="https://t.me/gmindnt?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9A%D0%BE%D0%B3%D0%B4%D0%B0%20%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE%20%D0%BF%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D1%82%D1%8C%20%D0%B4%D0%BE%D0%BC%20%D0%BD%D0%B0%20%D1%80%D0%B5%D0%BA%D0%B5%20%D0%92%D1%8C%D1%8E%D0%BD%3F" target="_blank" rel="noopener noreferrer">Написать в Телеграм</a>
-    <p class="contact">Мой Телеграм <strong>@gmindnt</strong></p>
+    <div class="contact-pair">
+      <a class="btn tg" data-contact="telegram" href="https://t.me/gmindnt?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9A%D0%BE%D0%B3%D0%B4%D0%B0%20%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE%20%D0%BF%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D1%82%D1%8C%20%D0%B4%D0%BE%D0%BC%20%D0%BD%D0%B0%20%D1%80%D0%B5%D0%BA%D0%B5%20%D0%92%D1%8C%D1%8E%D0%BD%3F" target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram @gmindnt">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.2 2.3 10.6l5.9 2.1 2.2 6.9 3.2-3.9 5.1 3.7z"/></svg>Написать в Telegram</span>
+        <span class="detail">@gmindnt</span>
+      </a>
+      <a class="btn phone" data-contact="phone" href="tel:+79992227795" aria-label="Позвонить по телефону +7 999 222-77-95">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2a1 1 0 0 1 .95.68l1.44 4.33a1.5 1.5 0 0 1-.36 1.53l-1.97 1.97a15.6 15.6 0 0 0 6.43 6.43l1.97-1.97a1.5 1.5 0 0 1 1.53-.36l4.33 1.44A1 1 0 0 1 22 17v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2z"/></svg>Позвонить</span>
+        <span class="detail">+7 999 222-77-95</span>
+      </a>
+    </div>
+    <p class="contact">Чтобы позвонить в Telegram, откройте <a href="https://t.me/gmindnt?profile" data-contact="telegram-profile" target="_blank" rel="noopener noreferrer">мой профиль</a> и нажмите на значок телефона.</p>
   </div>
 </section>
 
@@ -301,7 +367,9 @@ h1,h2,h3,h4,p{margin:0}
   </div>
 </section>
 
-<footer class="foot">Дом на реке Вьюн. СНТ Застава Коробицына, Приозерский район Ленинградской области.</footer>
+<footer class="foot">Дом на реке Вьюн. СНТ Застава Коробицына, Приозерский район Ленинградской области.
+  <div><button class="stats-toggle" type="button" aria-controls="stats" id="stats-edit" hidden>Настройки статистики</button></div>
+</footer>
 
 <div class="lb" id="lb" hidden>
   <button type="button" aria-label="Закрыть">&times;</button>
@@ -349,6 +417,51 @@ h1,h2,h3,h4,p{margin:0}
     if (e.key === 'Escape') { hide(); }
     if (e.key === 'ArrowRight') { show(cur + 1); }
     if (e.key === 'ArrowLeft') { show(cur - 1); }
+  });
+})();
+</script>
+<script>
+(function () {
+  var key = 'rekadom.stats.v1', choice = null, started = false;
+  var panel = document.getElementById('stats');
+  var edit = document.getElementById('stats-edit');
+  var yes = document.getElementById('stats-yes');
+  var no = document.getElementById('stats-no');
+  try { choice = localStorage.getItem(key); } catch (ignored) {}
+  function startStats() {
+    if (started || location.hostname !== 'rekadom.ru') return;
+    started = true;
+    (function(m,e,t,r,i,k,a){
+      m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+      m[i].l=1*new Date();
+      for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r)return;}
+      k=e.createElement(t);a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;a.parentNode.insertBefore(k,a);
+    })(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=115168848','ym');
+    window.ym(115168848,'init',{ssr:true,webvisor:false,clickmap:false,trackLinks:true,
+      accurateTrackBounce:true,referrer:document.referrer,url:location.href});
+  }
+  function choose(value) {
+    choice = value;
+    try { localStorage.setItem(key, value); } catch (ignored) {}
+    panel.hidden = true;
+    edit.setAttribute('aria-expanded','false');
+    if (value === 'yes') startStats();
+    else if (started) location.reload();
+  }
+  if (location.hash === '#write') {
+    document.getElementById('write').insertAdjacentElement('afterend',panel);
+  }
+  edit.hidden = false;
+  panel.hidden = choice === 'yes' || choice === 'no';
+  edit.setAttribute('aria-expanded',String(!panel.hidden));
+  if (choice === 'yes') startStats();
+  yes.addEventListener('click',function(){ choose('yes'); });
+  no.addEventListener('click',function(){ choose('no'); });
+  edit.addEventListener('click',function(){
+    edit.parentNode.insertAdjacentElement('beforebegin',panel);
+    panel.hidden = false;
+    edit.setAttribute('aria-expanded','true');
+    (choice === 'yes' ? no : yes).focus();
   });
 })();
 </script>
