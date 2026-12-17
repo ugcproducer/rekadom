@@ -427,7 +427,11 @@ h1,h2,h3,h4,p{margin:0}
   var edit = document.getElementById('stats-edit');
   var yes = document.getElementById('stats-yes');
   var no = document.getElementById('stats-no');
-  try { choice = localStorage.getItem(key); } catch (ignored) {}
+  try {
+    choice = localStorage.getItem(key);
+    // Only reuse a saved opt-in if this browser still lets the visitor change it.
+    if (choice === 'yes') localStorage.setItem(key, choice);
+  } catch (ignored) { choice = null; }
   function startStats() {
     if (started || location.hostname !== 'rekadom.ru') return;
     started = true;
@@ -442,7 +446,14 @@ h1,h2,h3,h4,p{margin:0}
   }
   function choose(value) {
     choice = value;
-    try { localStorage.setItem(key, value); } catch (ignored) {}
+    try {
+      if (value === 'no') localStorage.removeItem(key);
+      localStorage.setItem(key, value);
+    } catch (ignored) {
+      if (value === 'no') {
+        try { localStorage.removeItem(key); } catch (blocked) {}
+      }
+    }
     panel.hidden = true;
     edit.setAttribute('aria-expanded','false');
     if (value === 'yes') startStats();
@@ -455,6 +466,9 @@ h1,h2,h3,h4,p{margin:0}
   panel.hidden = choice === 'yes' || choice === 'no';
   edit.setAttribute('aria-expanded',String(!panel.hidden));
   if (choice === 'yes') startStats();
+  window.addEventListener('storage',function(event){
+    if (started && (event.key === key || event.key === null) && event.newValue !== 'yes') location.reload();
+  });
   yes.addEventListener('click',function(){ choose('yes'); });
   no.addEventListener('click',function(){ choose('no'); });
   edit.addEventListener('click',function(){
