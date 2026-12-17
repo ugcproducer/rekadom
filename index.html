@@ -125,6 +125,10 @@ h1,h2,h3,h4,p{margin:0}
 .grid a{display:block;overflow:hidden;background:#111}
 .grid img{width:100%;aspect-ratio:1/1;object-fit:cover;transition:opacity .2s}
 .grid a:hover img{opacity:.8}
+.grid .house-view img{aspect-ratio:3/2}
+@media(max-width:699px){
+  .grid .house-view:first-child{grid-column:1/-1}
+}
 
 /* Призыв */
 .cta{position:relative;overflow:hidden;background:#000;color:#fff;text-align:center;padding:6rem 0}
@@ -359,6 +363,9 @@ h1,h2,h3,h4,p{margin:0}
 </section>
 
 <section class="grid" id="photo">
+  <a class="house-view" href="img/g9-full.jpg" data-n="g9"><picture><source type="image/avif" srcset="img/g9.avif"><img src="img/g9.jpg" width="720" height="480" loading="lazy" decoding="async" alt="Стол у окна в комнате с деревянной отделкой"></picture></a>
+  <a class="house-view" href="img/g10-full.jpg" data-n="g10"><picture><source type="image/avif" srcset="img/g10.avif"><img src="img/g10.jpg" width="720" height="480" loading="lazy" decoding="async" alt="Светлый дом справа и деревянная баня на переднем плане"></picture></a>
+  <a class="house-view" href="img/g11-full.jpg" data-n="g11"><picture><source type="image/avif" srcset="img/g11.avif"><img src="img/g11.jpg" width="720" height="480" loading="lazy" decoding="async" alt="Открытая синяя дверь и прихожая дома"></picture></a>
   <a href="img/g1-full.jpg" data-n="g1"><picture><source type="image/avif" srcset="img/g1.avif"><img src="img/g1.jpg" width="400" height="400" loading="lazy" decoding="async" alt="Река и лес летом"></picture></a>
   <a href="img/g2-full.jpg" data-n="g2"><picture><source type="image/avif" srcset="img/g2.avif"><img src="img/g2.jpg" width="400" height="400" loading="lazy" decoding="async" alt="Туман над рекой"></picture></a>
   <a href="img/g3-full.jpg" data-n="g3"><picture><source type="image/avif" srcset="img/g3.avif"><img src="img/g3.jpg" width="400" height="400" loading="lazy" decoding="async" alt="Люпины у леса"></picture></a>
