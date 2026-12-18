@@ -659,13 +659,17 @@ h1,h2,h3,h4,p{margin:0}
     // Только переход через порог при ручной прокрутке вниз.
     // Открытие #write, #map и других якорей не даёт ложных 50% и 90%.
     var manualUntil = 0, lastY = window.scrollY;
+    var lastBottom = lastY + window.innerHeight, lastWidth = window.innerWidth;
     function reset() {
       manualUntil = 0;
       lastY = window.scrollY;
+      lastBottom = lastY + window.innerHeight;
+      lastWidth = window.innerWidth;
     }
     function manual() {
-      if (performance.now() > manualUntil) lastY = window.scrollY;
-      manualUntil = performance.now() + 1600;
+      var now = performance.now();
+      if (now >= manualUntil) reset();
+      manualUntil = now + 1600;
     }
     window.addEventListener('wheel', manual, {passive:true});
     window.addEventListener('touchmove', manual, {passive:true});
@@ -678,20 +682,28 @@ h1,h2,h3,h4,p{margin:0}
     document.addEventListener('click', function (e) {
       if (e.target.closest('a[href^="#"],#stats-edit')) reset();
     }, true);
-    ['hashchange','popstate','pageshow','resize'].forEach(function (name) {
+    ['hashchange','popstate','pageshow'].forEach(function (name) {
       window.addEventListener(name, function () { reset(); checkMap(); });
     });
+    document.addEventListener('visibilitychange', reset);
+    window.addEventListener('resize', function () {
+      // Мобильный браузер прячет адресную строку во время прокрутки.
+      // Смена высоты сама по себе не является движением по странице.
+      if (window.innerWidth !== lastWidth || performance.now() >= manualUntil) reset();
+      checkMap();
+    });
     window.addEventListener('scroll', function () {
-      var y = window.scrollY;
-      if (y > lastY && manualUntil > performance.now() && !document.hidden && viewer.hidden) {
+      var y = window.scrollY, bottom = y + window.innerHeight, now = performance.now();
+      if (y > lastY && now < manualUntil && !document.hidden && viewer.hidden) {
+        // Продолжаем учитывать инерцию после отпускания экрана.
+        manualUntil = now + 1600;
         var height = document.documentElement.scrollHeight;
         [50,90].forEach(function (pct) {
           var mark = height * pct / 100;
-          if (lastY + window.innerHeight < mark && y + window.innerHeight >= mark) {
-            goal('vyun_scroll_' + pct);
-          }
+          if (lastBottom < mark && bottom >= mark) goal('vyun_scroll_' + pct);
         });
       }
+      if (y !== lastY) lastBottom = bottom;
       lastY = y;
       checkMap();
     }, {passive:true});
