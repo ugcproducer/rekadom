@@ -208,21 +208,46 @@ h1,h2,h3,h4,p{margin:0}
   .cta{padding:10rem 0}
   .cards{padding-top:2rem}
 }
-.stats-choice{background:#111b1b;color:#e2eeec;font-size:.875rem;line-height:1.45;letter-spacing:.01em}
-.stats-choice:not([hidden]){display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.7rem 1.75rem;padding:1rem 1.25rem}
-.stats-choice p{max-width:36rem;text-wrap:pretty}
+.stats-choice{background:#edf5f2;color:#173735;letter-spacing:0;font-size:.9rem;line-height:1.4;text-align:left}
+.stats-choice:not([hidden]){display:flex;align-items:center;justify-content:center;gap:.75rem 2rem;padding:1rem max(1rem,4vw)}
+.stats-choice p{max-width:39rem;text-wrap:pretty}
+.stats-choice strong{display:block;font-weight:700;font-size:1rem;margin-bottom:.15rem}
 .stats-choice a,.stats-toggle{color:inherit;text-decoration:underline;text-underline-offset:.2em}
-.stats-choice div{display:flex;gap:.7rem}
-.stats-choice button,.stats-toggle{font:inherit;cursor:pointer;background:none;color:inherit;min-height:44px;padding:.5rem .9rem;border:1px solid #779390;border-radius:.375rem}
-.stats-choice button:hover,.stats-choice button:focus-visible{background:#294341}
+.stats-choice a{color:#245b57;white-space:nowrap}
+.stats-choice div{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.stats-choice button,.stats-toggle{font:inherit;cursor:pointer;background:none;color:inherit;min-height:44px;padding:.55rem .9rem;border:1px solid #608581;border-radius:.375rem}
+.stats-choice button{background:#fff;font-weight:700;color:#244f4c}
+.stats-choice button:hover,.stats-choice button:focus-visible{background:#daece6}
 .stats-toggle{border:0;margin-top:.6rem}
-.stats-choice button:focus-visible,.stats-toggle:focus-visible{outline:2px solid #80b8b4;outline-offset:3px}
-@media(max-width:559px){
-  .stats-choice{text-align:center}
-  .mast:has(+ .stats-choice:not([hidden])) .mast-text{padding-bottom:1.5rem}
+.stats-choice button:focus-visible,.stats-choice a:focus-visible,.stats-toggle:focus-visible{outline:3px solid #528682;outline-offset:3px}
+.stats-choice:not([hidden]) + section{scroll-margin-top:var(--notice-height,0px)}
+@media(max-width:799px){
+  .stats-choice:not([hidden]){flex-direction:column;gap:.6rem;padding:.8rem 1rem}
+  .stats-choice{font-size:.875rem}
+  .stats-choice p{max-width:33rem}
+  .stats-choice div{width:min(100%,21rem)}
+  .stats-choice button{padding-inline:.35rem}
 }
-@media(min-width:992px) and (min-height:730px){
-  .mast:has(+ .stats-choice:not([hidden])){height:calc(100vh - 6.5rem)}
+@media(max-width:991px){
+  .mast:has(+ .stats-choice:not([hidden])) .mast-text{padding-bottom:1.15rem}
+}
+@media(max-width:559px) and (max-height:820px){
+  .mast:has(+ .stats-choice:not([hidden])) .mast-text{padding-bottom:.85rem;margin-top:-2.1rem}
+  .mast:has(+ .stats-choice:not([hidden])) .sub{margin:.36rem auto 0}
+  .mast:has(+ .stats-choice:not([hidden])) .buy{margin-top:0;gap:.6rem}
+  .mast:has(+ .stats-choice:not([hidden])) .price{line-height:1.24}
+  .mast:has(+ .stats-choice:not([hidden])) .contact-pair{gap:.5rem}
+  .mast:has(+ .stats-choice:not([hidden])) .contact-pair .btn{padding-block:.45rem}
+  .stats-choice:not([hidden]){padding-block:.65rem}
+}
+.stats-choice:not([hidden]) + .cta{padding-top:clamp(1.5rem,5vh,3.5rem)}
+@media(max-height:820px){
+  .stats-choice:not([hidden]) + .cta .ic{display:none}
+  .stats-choice:not([hidden]) + .cta .visit-note{margin-bottom:1rem}
+}
+@media(min-width:992px) and (min-height:690px){
+  .mast:has(+ .stats-choice:not([hidden])){height:calc(100vh - 6.75rem)}
+  .mast:has(+ .stats-choice:not([hidden])) .mast-text{padding-bottom:1.65rem}
 }
 .location{background:#f6f8f6;letter-spacing:.01em;padding:clamp(3rem,6vw,6rem) 0}
 .location .wrap{display:grid;gap:1.25rem;grid-template-areas:"head" "map" "copy";max-width:42rem}
@@ -302,8 +327,8 @@ h1,h2,h3,h4,p{margin:0}
   </div>
 </header>
 
-<aside class="stats-choice" id="stats" aria-label="Настройки статистики" hidden>
-  <p>Разрешите Яндекс Метрике использовать cookie для подсчёта визитов и нажатий на телефон и Telegram? <a href="https://yandex.ru/legal/confidential/" target="_blank" rel="noopener noreferrer">Как Яндекс обрабатывает данные</a></p>
+<aside class="stats-choice" id="stats" aria-labelledby="stats-title" hidden>
+  <p><strong id="stats-title">Поможете улучшить сайт?</strong>Яндекс Метрика использует cookie, а Вебвизор записывает клики и прокрутку. Ввод в полях не записывается. <a href="https://yandex.ru/legal/confidential/" target="_blank" rel="noopener noreferrer" aria-label="Подробнее о том, как Яндекс обрабатывает данные">Подробнее</a></p>
   <div>
     <button type="button" id="stats-yes">Разрешить</button>
     <button type="button" id="stats-no">Отказаться</button>
@@ -499,18 +524,23 @@ h1,h2,h3,h4,p{margin:0}
 </script>
 <script>
 (function () {
-  var key = 'rekadom.stats.v1', choice = null, started = false;
+  var key = 'rekadom.stats.v2', oldKey = 'rekadom.stats.v1';
+  var choice = null, started = false;
   var panel = document.getElementById('stats');
   var edit = document.getElementById('stats-edit');
   var yes = document.getElementById('stats-yes');
   var no = document.getElementById('stats-no');
+
+  // Предыдущее разрешение касалось только статистики. Отказ остаётся в силе.
   try {
     choice = localStorage.getItem(key);
-    // Only reuse a saved opt-in if this browser still lets the visitor change it.
+    if (choice === null && localStorage.getItem(oldKey) === 'no') choice = 'no';
     if (choice === 'yes') localStorage.setItem(key, choice);
+    if (localStorage.getItem(oldKey) === 'yes') localStorage.removeItem(oldKey);
   } catch (ignored) { choice = null; }
+
   function startStats() {
-    if (started || location.hostname !== 'rekadom.ru') return;
+    if (choice !== 'yes' || started || location.hostname !== 'rekadom.ru') return;
     started = true;
     (function(m,e,t,r,i,k,a){
       m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
@@ -518,8 +548,14 @@ h1,h2,h3,h4,p{margin:0}
       for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r)return;}
       k=e.createElement(t);a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;a.parentNode.insertBefore(k,a);
     })(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=115168848','ym');
-    window.ym(115168848,'init',{ssr:true,webvisor:false,clickmap:false,trackLinks:true,
+    window.ym(115168848,'init',{ssr:true,webvisor:true,clickmap:false,trackLinks:true,
       accurateTrackBounce:true,referrer:document.referrer,url:location.href});
+    watchPage();
+  }
+
+  function setOpen(open) {
+    panel.hidden = !open;
+    edit.setAttribute('aria-expanded', String(open));
   }
   function choose(value) {
     choice = value;
@@ -531,29 +567,135 @@ h1,h2,h3,h4,p{margin:0}
         try { localStorage.removeItem(key); } catch (blocked) {}
       }
     }
-    panel.hidden = true;
-    edit.setAttribute('aria-expanded','false');
+    setOpen(false);
+    if (panel.parentNode === edit.parentNode.parentNode) edit.focus({preventScroll:true});
     if (value === 'yes') startStats();
     else if (started) location.reload();
   }
-  if (location.hash === '#write') {
-    document.getElementById('write').insertAdjacentElement('afterend',panel);
-  }
+
   edit.hidden = false;
-  panel.hidden = choice === 'yes' || choice === 'no';
-  edit.setAttribute('aria-expanded',String(!panel.hidden));
-  if (choice === 'yes') startStats();
-  window.addEventListener('storage',function(event){
-    if (started && (event.key === key || event.key === null) && event.newValue !== 'yes') location.reload();
+  setOpen(choice !== 'yes' && choice !== 'no');
+  // Посетители с быстрых ссылок сразу попадают в нужный раздел.
+  if (!panel.hidden && ['#about','#place','#photo','#map','#write'].indexOf(location.hash) !== -1) {
+    var landing = document.querySelector(location.hash);
+    landing.insertAdjacentElement('beforebegin',panel);
+    landing.style.setProperty('--notice-height', panel.offsetHeight + 'px');
+  }
+  window.addEventListener('storage',function(e){
+    if (e.key !== key && e.key !== null) return;
+    if (started && e.newValue !== 'yes') {
+      choice = null;
+      location.reload();
+    } else if (!started && e.newValue === 'no') {
+      choice = 'no';
+      setOpen(false);
+    }
+  });
+  window.addEventListener('pageshow',function(e){
+    if (!e.persisted || !started) return;
+    try {
+      if (localStorage.getItem(key) === 'yes') return;
+    } catch (ignored) {}
+    choice = null;
+    location.reload();
   });
   yes.addEventListener('click',function(){ choose('yes'); });
   no.addEventListener('click',function(){ choose('no'); });
   edit.addEventListener('click',function(){
     edit.parentNode.insertAdjacentElement('beforebegin',panel);
-    panel.hidden = false;
-    edit.setAttribute('aria-expanded','true');
+    setOpen(true);
     (choice === 'yes' ? no : yes).focus();
   });
+
+  if (choice === 'yes') startStats();
+
+  // Эти события нужны для анализа страницы, а не для оптимизации рекламы.
+  // Подписки создаются только после согласия. Одно достижение за загрузку.
+  function watchPage() {
+    var sent = Object.create(null);
+    function goal(name) {
+      if (choice !== 'yes' || sent[name] || typeof window.ym !== 'function') return;
+      sent[name] = true;
+      window.ym(115168848, 'reachGoal', name);
+    }
+
+    var viewer = document.getElementById('lb');
+    document.querySelectorAll('#photo a[data-n]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        if (!viewer.hidden) goal('vyun_photo_open');
+      });
+    });
+    document.querySelector('#map a.btn').addEventListener('click', function () {
+      goal('vyun_map_click');
+    });
+
+    // Не засчитываем карту, просто промелькнувшую при прокрутке.
+    var map = document.querySelector('#map figure img');
+    var nav = document.getElementById('nav'), timer = null;
+    function mapVisible() {
+      if (document.hidden || !viewer.hidden || !map.complete || !map.naturalWidth) return false;
+      var rect = map.getBoundingClientRect();
+      var top = Math.max(0, nav.getBoundingClientRect().bottom);
+      var visible = Math.min(rect.bottom, window.innerHeight) - Math.max(top, rect.top);
+      return rect.height > 0 && visible >= rect.height / 2;
+    }
+    function checkMap() {
+      if (sent.vyun_map_view) return;
+      if (!mapVisible()) {
+        clearTimeout(timer);
+        timer = null;
+      } else if (timer === null) {
+        timer = setTimeout(function () {
+          timer = null;
+          if (mapVisible()) goal('vyun_map_view');
+        }, 1000);
+      }
+    }
+    map.addEventListener('load', checkMap);
+    document.addEventListener('visibilitychange', checkMap);
+    new MutationObserver(checkMap).observe(viewer, {attributes:true,attributeFilter:['hidden']});
+    checkMap();
+
+    // Только переход через порог при ручной прокрутке вниз.
+    // Открытие #write, #map и других якорей не даёт ложных 50% и 90%.
+    var manualUntil = 0, lastY = window.scrollY;
+    function reset() {
+      manualUntil = 0;
+      lastY = window.scrollY;
+    }
+    function manual() {
+      if (performance.now() > manualUntil) lastY = window.scrollY;
+      manualUntil = performance.now() + 1600;
+    }
+    window.addEventListener('wheel', manual, {passive:true});
+    window.addEventListener('touchmove', manual, {passive:true});
+    window.addEventListener('pointerdown', function (e) {
+      if (e.clientX >= document.documentElement.clientWidth) manual();
+    }, {passive:true});
+    window.addEventListener('keydown', function (e) {
+      if (['ArrowDown','PageDown','End',' '].indexOf(e.key) !== -1) manual();
+    });
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('a[href^="#"],#stats-edit')) reset();
+    }, true);
+    ['hashchange','popstate','pageshow','resize'].forEach(function (name) {
+      window.addEventListener(name, function () { reset(); checkMap(); });
+    });
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY;
+      if (y > lastY && manualUntil > performance.now() && !document.hidden && viewer.hidden) {
+        var height = document.documentElement.scrollHeight;
+        [50,90].forEach(function (pct) {
+          var mark = height * pct / 100;
+          if (lastY + window.innerHeight < mark && y + window.innerHeight >= mark) {
+            goal('vyun_scroll_' + pct);
+          }
+        });
+      }
+      lastY = y;
+      checkMap();
+    }, {passive:true});
+  }
 })();
 </script>
 </body>
